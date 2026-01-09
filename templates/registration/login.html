@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Login | TweetBar{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+
+    <div class="card bg-dark border-0 shadow-lg p-4 rounded-4">
+
+      <h2 class="text-center mb-4 brand-text">
+        Welcome Back 👋
+      </h2>
+
+      <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+  <div class="mb-3">
+    {{ field.label_tag }}
+    {{ field }}
+
+    {% if field.errors %}
+      <div class="text-danger small">
+        {{ field.errors|striptags }}
+      </div>
+    {% endif %}
+  </div>
+{% endfor %}
+
+
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-primary btn-glow rounded-pill">
+            Login
+          </button>
+        </div>
+      </form>
+
+      <p class="text-center mt-4 text-secondary">
+        Don’t have an account?
+        <a href="{% url 'register' %}" class="text-info text-decoration-none">
+          Register here
+        </a>
+      </p>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}
